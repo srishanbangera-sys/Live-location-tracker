@@ -2,10 +2,10 @@ const express = require("express")
 const router = express.Router()
 const config = require("./config")
 
-const TARGETS = {}
+const TARGETS = Object.create(null)
 
 function updateTargetLocation(id, lat, lng) {
-    if (!id || lat == null || lng == null) return
+    if (typeof id !== "string" || !id.trim() || !Number.isFinite(lat) || !Number.isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180) return
     const isNew = !TARGETS[id]
     
     if (isNew) {

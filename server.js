@@ -34,10 +34,11 @@ app.use("/", router)
 
 server.listen(PORT, async () => {
     const localURL = `http://localhost:${PORT}`
-    remoteURL = await cloudflaredTunnel({
-        "--url": localURL
-    }).url
-
     console.log(`LOCAL  : ${localURL}`)
-    console.log(`REMOTE : ${remoteURL}`)
+    try {
+        global.remoteURL = await cloudflaredTunnel({ "--url": localURL }).url
+        console.log(`REMOTE : ${global.remoteURL}`)
+    } catch (error) {
+        console.error("Tunnel unavailable; local server remains active:", error.message)
+    }
 })
